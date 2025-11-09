@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora basica</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Calculadora basica</h1>
+    <div class="calc-container">
+      <div id="calc-last-input"></div>
+      <div id="calc-display">0</div>
+      <div class="calc-grid">
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>C</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>+</button>
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>-</button>
+        <button>/</button>
+        <button>0</button>
+        <button>*</button>
+        <button>=</button>
+      </div>
+    </div>
+    <script>
+      const calcDisplay = document.getElementById("calc-display");
+      const calcButtons = document.querySelectorAll(".calc-grid button");
+      const calcLastInput = document.getElementById("calc-last-input");
+
+      let currentInput = "";
+      let lastInput = "";
+      let operator = "";
+
+      const updateDisplay = () => {
+        calcDisplay.textContent = currentInput;
+        calcLastInput.textContent = lastInput + operator;
+      };
+
+      const handleButtonAction = (character) => {
+        console.log(character);
+        if (character.match(/[0-9]/)) {
+          currentInput += character;
+        } else if (character.match(/[+-/*]/)) {
+          lastInput = currentInput;
+          currentInput = "";
+          operator = character;
+        } else if (character === "=") {
+          currentInput = eval(lastInput + operator + currentInput);
+          lastInput = "";
+          operator = "";
+        } else if (character === "C") {
+          calcDisplay.textContent = "0";
+          currentInput = "";
+          lastInput = "";
+          operator = "";
+          return;
+        } else {
+          currentInput += character;
+        }
+        updateDisplay();
+      };
+
+      calcButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          handleButtonAction(button.textContent);
+        });
+      });
+    </script>
+  </body>
+</html>
